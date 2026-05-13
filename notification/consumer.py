@@ -9,11 +9,21 @@ r = redis.Redis(
 )
 
 while True:
+
     messages = r.xread({
-        "order_completed": "0",
-        "refund_order": "0"
+        "product_not_found_events": "0",
+        "out_of_stock_events": "0"
     }, block=0)
 
     for stream, msgs in messages:
+
         for _, data in msgs:
-            print(f"NOTIFIKACIJA: order {data.get('order_id')}")
+
+            print("\n==============================")
+
+            print(f"ORDER ID: {data.get('order_id')}")
+            print(f"PRODUCT ID: {data.get('product_id')}")
+            print(f"RAZLOG: {data.get('error_reason')}")
+            print(f"TIMESTAMP: {data.get('timestamp')}")
+
+            print("==============================\n")
